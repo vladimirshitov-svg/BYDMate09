@@ -131,6 +131,10 @@ class OpenRouterClient @Inject constructor(
             .addHeader("Authorization", "Bearer $apiKey")
             .addHeader("HTTP-Referer", "https://github.com/AndyShaman/BYDMate")
             .addHeader("X-Title", "BYDMate")
+                        // Yandex Cloud needs the folder id in the OpenAI-Project header.
+            .apply {
+                YandexCloud.headers(baseUrl, payload.optString("model")).forEach { (k, v) -> addHeader(k, v) }
+            }
             .post(payload.toString().toRequestBody(JSON_MEDIA))
             .build()
     }
